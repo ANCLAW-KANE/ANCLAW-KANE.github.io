@@ -551,6 +551,7 @@ footer {
   margin: auto;
   display: grid;
   place-items: center;
+  overflow: clip;
   isolation: isolate;
 }
 
@@ -859,16 +860,14 @@ footer {
   background: var(--acid);
   color: var(--bg);
 }
-
 .project-modal-body {
-  flex: 1;
+  display: block;
+  flex: 1 1 0;
   min-height: 0;
-
   overflow-y: auto;
-  overscroll-behavior: contain;
-
+  overflow-x: hidden;
   padding: 60px 8% 40px;
-
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--acid) var(--panel);
 }
@@ -1517,4 +1516,57 @@ footer {
 .cards .card button.project-link:focus-visible {
   outline: 2px solid var(--acid);
   outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .orbital-container {
+    overflow: hidden;
+    max-width: 100%;
+  }
+}
+
+/* Mobile project modal fix */
+@media (max-width: 768px) {
+  .project-modal {
+    display: block;
+    padding: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .project-modal-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .project-modal-nav {
+    position: relative;
+    flex: 0 0 60px;
+    min-height: 60px;
+    width: 100%;
+    padding: 0 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-modal-body {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 18px 40px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }
